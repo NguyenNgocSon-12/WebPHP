@@ -302,16 +302,23 @@ Alpine.data('checkoutForm', () => ({
     },
 }));
 
-Alpine.data('demoForm', () => ({
+Alpine.data('newsletterForm', () => ({
     submitted: false,
+    error: '',
     submit(event) {
-        if (!event.target.checkValidity()) {
-            event.target.reportValidity();
+        const input = event.target.elements.newsletter_email;
+        const email = input.value.trim();
+        this.error = '';
 
-            return;
+        if (email === '') {
+            this.error = 'Vui lòng nhập email.';
+        } else if (email.length > 191) {
+            this.error = 'Email không được dài quá 191 ký tự.';
+        } else if (input.validity.typeMismatch) {
+            this.error = 'Email chưa đúng định dạng.';
         }
 
-        this.submitted = true;
+        this.submitted = this.error === '';
     },
 }));
 

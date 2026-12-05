@@ -27,7 +27,8 @@ class RegisterAccountRequest extends FormRequest
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:191', 'unique:tai_khoan,email'],
             'phone' => ['required', 'regex:/^[0-9]{9,11}$/', 'unique:khach_hang,so_dien_thoai'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'string', Password::min(8)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
             'terms' => ['accepted'],
         ];
     }
@@ -57,7 +58,8 @@ class RegisterAccountRequest extends FormRequest
             'phone.regex' => 'Số điện thoại chưa đúng định dạng.',
             'phone.unique' => 'Số điện thoại này đã được sử dụng.',
             'password.required' => 'Vui lòng nhập mật khẩu.',
-            'password.confirmed' => 'Xác nhận mật khẩu không khớp.',
+            'password_confirmation.required' => 'Vui lòng xác nhận mật khẩu.',
+            'password_confirmation.same' => 'Xác nhận mật khẩu không khớp.',
             'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
             'terms.accepted' => 'Bạn cần đồng ý với điều khoản sử dụng.',
         ];

@@ -13,16 +13,26 @@
                 <p class="eyebrow">MOVE+ Member</p>
                 <h1 class="mt-5 text-4xl font-black tracking-[-0.045em] uppercase">Chào mừng trở lại</h1>
                 <p class="mt-3 text-sm leading-6 text-neutral-500">Đăng nhập để xem hồ sơ và lịch sử đơn hàng của bạn.</p>
-                <form method="POST" action="{{ route('login.store') }}" class="mt-8 grid gap-5">
+                <form novalidate method="POST" action="{{ route('login.store') }}" class="mt-8 grid gap-5">
                     @csrf
-                    <div><label for="login-identifier" class="field-label">Email hoặc số điện thoại</label><input id="login-identifier" name="login" type="text" value="{{ old('login') }}" required class="input-field" autocomplete="username" placeholder="you@example.com hoặc 0912345678">@error('login')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror</div>
+                    <div>
+                        <label for="login-identifier" class="field-label">Email hoặc số điện thoại</label>
+                        <input id="login-identifier" name="login" type="text" value="{{ old('login') }}" required class="input-field" autocomplete="username" placeholder="you@example.com hoặc 0912345678">
+                        @error('login')
+                            <p data-error-for="login" role="alert" class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                        @enderror
+                    </div>
                     <div x-data="{ visible: false }">
                         <div class="flex items-center justify-between">
                             <label for="login-password" class="field-label">Mật khẩu</label>
                             <a href="{{ route('password.request') }}" class="mb-2 text-xs font-bold text-move-orange underline underline-offset-4 hover:text-ink">Quên mật khẩu?</a>
                         </div>
                         <div class="relative"><input id="login-password" name="password" :type="visible ? 'text' : 'password'" required class="input-field pr-12" autocomplete="current-password"><button type="button" class="absolute top-1/2 right-1 inline-flex size-10 -translate-y-1/2 items-center justify-center" @click="visible = !visible" :aria-label="visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"><i x-show="!visible" data-lucide="eye" class="size-5"></i><i x-cloak x-show="visible" data-lucide="eye-off" class="size-5"></i></button></div>
-                        @error('password')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+
+                        @error('password')
+                            <p data-error-for="password" role="alert" class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                        @enderror
+
                     </div>
                     <button type="submit" class="btn-primary w-full">Đăng nhập <i data-lucide="arrow-right" class="size-4"></i></button>
                 </form>

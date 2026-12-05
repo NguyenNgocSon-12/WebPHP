@@ -25,12 +25,15 @@
         <div>
             <h2 class="text-xs font-bold tracking-[0.18em] uppercase">Nhận tin từ MOVE+</h2>
             <p class="mt-5 text-sm leading-6 text-neutral-400">Sản phẩm mới, câu chuyện vận động và ưu đãi đáng chú ý.</p>
-            <form x-data="demoForm" @submit.prevent="submit($event)" class="mt-4 flex border-b border-neutral-600 pb-2">
+            <form novalidate x-data="newsletterForm" @submit.prevent="submit($event)" class="mt-4">
+                <div class="flex border-b border-neutral-600 pb-2">
                 <label for="newsletter-email" class="sr-only">Email</label>
-                <input id="newsletter-email" type="email" required class="min-w-0 flex-1 bg-transparent text-sm placeholder:text-neutral-600" placeholder="email@domain.com">
+                <input id="newsletter-email" name="newsletter_email" type="email" required maxlength="191" class="min-w-0 flex-1 bg-transparent text-sm placeholder:text-neutral-600" placeholder="email@domain.com" aria-describedby="newsletter-error" :aria-invalid="error !== ''" @input="error = ''">
                 <button type="submit" class="inline-flex size-10 items-center justify-center" aria-label="Đăng ký nhận tin">
                     <i data-lucide="arrow-right" class="size-5"></i>
                 </button>
+                </div>
+                <p id="newsletter-error" x-cloak x-show="error" x-text="error" class="mt-2 text-sm text-red-300" role="alert"></p>
             </form>
         </div>
     </div>

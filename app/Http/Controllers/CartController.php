@@ -56,7 +56,9 @@ class CartController extends Controller
         $quantity = $request->integer('quantity');
 
         if ($quantity > $cartItem->variant->so_luong) {
-            return back()->withErrors(['quantity' => "Chỉ còn {$cartItem->variant->so_luong} sản phẩm trong kho."]);
+            return back()->withErrors([
+                'quantity' => "Chỉ còn {$cartItem->variant->so_luong} sản phẩm trong kho.",
+            ], 'cartItem'.$cartItem->id)->withInput();
         }
 
         $cartItem->update(['so_luong' => $quantity]);

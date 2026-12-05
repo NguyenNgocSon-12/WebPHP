@@ -7,7 +7,11 @@
     <section>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm text-neutral-500">Danh mục hàng hóa</p><h1 class="mt-1 text-3xl font-black tracking-tight">Quản lý sản phẩm</h1></div><a href="{{ route('admin.products.create') }}" class="btn-dark self-start"><i data-lucide="plus" class="size-4"></i>Thêm sản phẩm</a></div>
         <div class="admin-panel mt-6">
-            <form method="GET" action="{{ route('admin.products.index') }}" class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div class="relative w-full max-w-md"><i data-lucide="search" class="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-neutral-400"></i><label for="admin-product-search" class="sr-only">Tìm sản phẩm</label><input id="admin-product-search" name="q" value="{{ $query }}" class="input-field pl-12" placeholder="Tìm tên hoặc danh mục"></div><div class="flex items-center gap-3"><span class="text-sm text-neutral-500">{{ $products->count() }} sản phẩm</span><button class="btn-outline px-4" type="submit">Tìm</button></div></form>
+            <form novalidate method="GET" action="{{ route('admin.products.index') }}" class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div class="relative w-full max-w-md"><i data-lucide="search" class="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-neutral-400"></i><label for="admin-product-search" class="sr-only">Tìm sản phẩm</label><input id="admin-product-search" name="q" value="{{ is_string(old('q', $query)) ? old('q', $query) : '' }}" class="input-field pl-12" placeholder="Tìm tên hoặc danh mục">
+                @error('q')
+                    <p data-error-for="q" class="mt-2 text-sm text-red-700" role="alert">{{ $message }}</p>
+                @enderror
+            </div><div class="flex items-center gap-3"><span class="text-sm text-neutral-500">{{ $products->count() }} sản phẩm</span><button class="btn-outline px-4" type="submit">Tìm</button></div></form>
             <div class="mt-5 overflow-x-auto">
                 <table class="w-full min-w-[68rem] text-left text-sm"><thead class="border-y border-neutral-200 bg-neutral-50 text-xs tracking-wide text-neutral-500 uppercase"><tr><th class="px-4 py-3">Sản phẩm</th><th class="px-4 py-3">Danh mục</th><th class="px-4 py-3">Biến thể</th><th class="px-4 py-3">Kho</th><th class="px-4 py-3">Trạng thái</th><th class="px-4 py-3 text-right">Thao tác</th></tr></thead><tbody class="divide-y divide-neutral-100">
                     @forelse ($products as $product)

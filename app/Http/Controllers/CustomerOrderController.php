@@ -15,13 +15,7 @@ class CustomerOrderController extends Controller
         $customer = $request->user()->customer;
         abort_if($customer === null, 403);
 
-        $statusLabels = [
-            'cho_xac_nhan' => 'Chờ xác nhận',
-            'dang_xu_ly' => 'Đang xử lý',
-            'dang_giao' => 'Đang giao',
-            'hoan_thanh' => 'Hoàn thành',
-            'da_huy' => 'Đã hủy',
-        ];
+        $statusLabels = $this->statusLabels();
 
         $orders = $customer->orders()
             ->withCount('items')
@@ -45,7 +39,9 @@ class CustomerOrderController extends Controller
         $this->authorizeOrder($request, $order);
         $order->load(['items.variant.product']);
 
-        return view('customer.account.order-show', compact('order'));
+        $statusLabel = $this->statusLabels()[$order->trang_thai];
+
+        return view('customer.account.order-show', compact('order', 'statusLabel'));
     }
 
     public function cancel(Request $request, Order $order): RedirectResponse
@@ -67,6 +63,17 @@ class CustomerOrderController extends Controller
         });
 
         return redirect()->route('orders.show', $order)->with('success', 'Đã hủy đơn hàng và hoàn lại tồn kho.');
+    }
+
+    private function statusLabels(): array
+    {
+        return [
+            'cho_xac_nhan' => 'Chờ xác nhận',
+            'dang_xu_ly' => 'Đang xử lý',
+            'dang_giao' => 'Đang giao',
+            'hoan_thanh' => 'Hoàn thành',
+            'da_huy' => 'Đã hủy',
+        ];
     }
 
     private function authorizeOrder(Request $request, Order $order): void

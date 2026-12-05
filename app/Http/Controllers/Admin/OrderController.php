@@ -6,8 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateOrderStatusRequest;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\DB; 
 
 class OrderController extends Controller
 {
@@ -32,34 +33,46 @@ class OrderController extends Controller
     {
         $order->load(['customer.account', 'items']);
 
-        return view('admin.orders.show', ['order' => $order, 'statusLabels' => $this->statusLabels()]);
+        $availableStatuses = array_intersect_key(
+            $this->statusLabels(),
+            array_flip([$order->trang_thai, ...$order->allowedNextStatuses()]),
+        );
+
+        return view('admin.orders.show', ['order' => $order, 'statusLabels' => $availableStatuses]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function update(UpdateOrderStatusRequest $request, Order $order): RedirectResponse
-{
-    DB::transaction(function () use ($request, $order): void {
-        $order = Order::query()->with('items')->lockForUpdate()->findOrFail($order->id);
-        $new = $request->validated('trang_thai');
+    {
+        DB::transaction(function () use ($request, $order): void {
+            $order = Order::query()->with('items')->lockForUpdate()->findOrFail($order->id);
+            $newStatus = $request->validated('trang_thai');
 
-        abort_if($order->trang_thai === 'da_huy', 422, 'Đơn đã hủy, không thể đổi trạng thái.');
-
-        if ($new === 'da_huy') {
-            foreach ($order->items as $item) {
-                $item->variant()->lockForUpdate()->first()?->increment('so_luong', $item->so_luong);
+            // Bấm lưu trạng thái hiện tại không làm thay đổi tồn kho.
+            if ($newStatus === $order->trang_thai) {
+                return;
             }
-        }
 
-        $order->update(['trang_thai' => $new]);
-    });
+            if (! in_array($newStatus, $order->allowedNextStatuses(), true)) {
+                throw ValidationException::withMessages([
+                    'trang_thai' => 'Không thể chuyển đơn hàng sang trạng thái này.',
+                ]);
+            }
 
-    return back()->with('success', 'Đã cập nhật trạng thái đơn hàng.');
+            if ($newStatus === 'da_huy') {
+                foreach ($order->items as $item) {
+                    $item->variant()->lockForUpdate()->first()?->increment('so_luong', $item->so_luong);
+                }
+            }
+
+            $order->update(['trang_thai' => $newStatus]);
+        });
+
+        return back()->with('success', 'Đã cập nhật trạng thái đơn hàng.');
     }
-    /**
-     * Remove the specified resource from storage.
-     */
+
     /** @return array<string, string> */
     private function statusLabels(): array
     {

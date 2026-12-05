@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\PhoneNumber;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
@@ -26,7 +27,7 @@ class RegisterAccountRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:191', 'unique:tai_khoan,email'],
-            'phone' => ['required', 'regex:/^[0-9]{9,11}$/', 'unique:khach_hang,so_dien_thoai'],
+            'phone' => ['required', 'string', 'regex:'.PhoneNumber::PATTERN, 'unique:khach_hang,so_dien_thoai'],
             'password' => ['required', 'string', Password::min(8)],
             'password_confirmation' => ['required', 'string', 'same:password'],
             'terms' => ['accepted'],
@@ -35,13 +36,9 @@ class RegisterAccountRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $phone = preg_replace('/\D+/', '', $this->string('phone')->toString()) ?? '';
-
-        if (str_starts_with($phone, '84')) {
-            $phone = '0'.substr($phone, 2);
+        if (is_string($this->input('phone'))) {
+            $this->merge(['phone' => PhoneNumber::normalize($this->input('phone'))]);
         }
-
-        $this->merge(['phone' => $phone]);
     }
 
     /**

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\Customer;
 use App\Models\Employee;
+use App\Support\PhoneNumber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -60,9 +61,9 @@ class AuthenticatedSessionController extends Controller
             return mb_strtolower($login);
         }
 
-        $phone = $this->normalizePhone($login);
+        $phone = PhoneNumber::normalize($login);
 
-        if ($phone === '') {
+        if (! preg_match(PhoneNumber::PATTERN, $phone)) {
             return null;
         }
 
@@ -83,16 +84,5 @@ class AuthenticatedSessionController extends Controller
             ->first()
             ?->account
             ?->email;
-    }
-
-    private function normalizePhone(string $phone): string
-    {
-        $normalizedPhone = preg_replace('/\D+/', '', $phone) ?? '';
-
-        if (str_starts_with($normalizedPhone, '84')) {
-            return '0'.substr($normalizedPhone, 2);
-        }
-
-        return $normalizedPhone;
     }
 }

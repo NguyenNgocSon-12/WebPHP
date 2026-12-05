@@ -32,7 +32,7 @@
                 </div>
                 <div>
                     <label for="register-phone" class="field-label">Số điện thoại</label>
-                    <input id="register-phone" name="phone" type="tel" value="{{ old('phone') }}" required pattern="[0-9 +]{9,14}" class="input-field" autocomplete="tel">
+                    <input id="register-phone" name="phone" type="tel" value="{{ old('phone') }}" required class="input-field" autocomplete="tel" placeholder="0912345678 hoặc +84 912 345 678">
                     @error('phone')
                         <p data-error-for="phone" role="alert" class="mt-2 text-sm text-red-700">{{ $message }}</p>
                     @enderror

@@ -18,7 +18,7 @@
                     </div>
                     <div>
                         <label class="field-label" for="phone">Số điện thoại *</label>
-                        <input class="input-field" id="phone" name="phone" value="{{ old('phone', auth()->user()->customer?->so_dien_thoai) }}" required>
+                        <input class="input-field" id="phone" name="phone" type="tel" autocomplete="tel" value="{{ old('phone', auth()->user()->customer?->so_dien_thoai) }}" placeholder="0912345678 hoặc +84 912 345 678" required>
                         @error('phone')
                             <p data-error-for="phone" class="mt-2 text-sm text-red-700" role="alert">{{ $message }}</p>
                         @enderror

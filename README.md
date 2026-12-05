@@ -88,6 +88,22 @@ networks:
 Đây là ví dụ; kiểm tra `docker network inspect` và bảng định tuyến trên máy
 trước khi chọn subnet. Sau đó chạy lại `docker compose up -d --wait`.
 
+## Quản lý tài khoản
+
+Đăng nhập bằng tài khoản có role `admin`, chọn **Tài khoản** trong menu quản trị,
+hoặc mở `/admin/accounts`. Nhân viên không có quyền truy cập mục này.
+
+- Tìm kiếm theo tên, email, số điện thoại hoặc mã nhân viên; lọc theo role và trạng thái.
+- Tạo khách hàng, nhân viên hoặc quản trị viên; sửa thông tin và đổi role nhân viên ↔ admin.
+- Khóa/mở khóa và cấp lại mật khẩu sẽ thu hồi các phiên đăng nhập cũ của tài khoản đích.
+- Chỉ xóa được tài khoản chưa có bất kỳ đơn hàng nào, kể cả đơn đã hủy. Giỏ hàng và yêu thích sẽ được dọn cùng hồ sơ.
+- Không được tự khóa, xóa, đổi email, hạ quyền hoặc cấp lại mật khẩu của tài khoản đang đăng nhập tại đây.
+
+Chức năng sử dụng các bảng sẵn có, không có migration mới. Cần giữ
+`SESSION_DRIVER=database`, `SESSION_TABLE=phien_dang_nhap` và session dùng cùng
+kết nối database với ứng dụng để thu hồi phiên trong cùng transaction.
+Mật khẩu chỉ được nhập khi tạo/cấp lại, không hiển thị mật khẩu đã lưu.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

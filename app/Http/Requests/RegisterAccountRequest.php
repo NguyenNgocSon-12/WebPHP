@@ -27,7 +27,7 @@ class RegisterAccountRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:191', 'unique:tai_khoan,email'],
-            'phone' => ['required', 'string', 'regex:'.PhoneNumber::PATTERN, 'unique:khach_hang,so_dien_thoai'],
+            'phone' => ['required', 'string', 'regex:'.PhoneNumber::PATTERN, 'unique:khach_hang,so_dien_thoai', 'unique:nhan_vien,so_dien_thoai'],
             'password' => ['required', 'string', Password::min(8)],
             'password_confirmation' => ['required', 'string', 'same:password'],
             'terms' => ['accepted'],

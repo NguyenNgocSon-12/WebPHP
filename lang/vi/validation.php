@@ -4,6 +4,7 @@
 return [
     'accepted' => 'Bạn cần đồng ý với :attribute.',
     'required' => 'Vui lòng nhập :attribute.',
+    'prohibited' => 'Không được thay đổi :attribute trong thao tác này.',
     'string' => ':attribute phải là chuỗi ký tự.',
     'email' => 'Email chưa đúng định dạng.',
     'integer' => ':attribute phải là số nguyên.',
@@ -32,6 +33,8 @@ return [
         'file' => 'Dung lượng tệp không được vượt quá :max KB.',
     ],
     'attributes' => [
+        'loai_tai_khoan' => 'Loại tài khoản', 'ma_nhan_vien' => 'Mã nhân viên', 'chuc_vu' => 'Chức vụ',
+        'role' => 'Loại tài khoản', 'status' => 'Trạng thái',
         'name' => 'Họ và tên', 'email' => 'Email', 'phone' => 'Số điện thoại',
         'login' => 'Email hoặc số điện thoại', 'password' => 'Mật khẩu',
         'password_confirmation' => 'Xác nhận mật khẩu', 'terms' => 'điều khoản sử dụng',

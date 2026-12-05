@@ -30,6 +30,9 @@
                     ['route' => 'admin.variants.index', 'active' => 'admin.variants.*', 'label' => 'Biến thể', 'icon' => 'boxes'],
                     ['route' => 'admin.orders.index', 'active' => 'admin.orders.*', 'label' => 'Đơn hàng', 'icon' => 'clipboard-list'],
                 ];
+                if (auth()->user()->loai_tai_khoan === 'admin') {
+                    $adminNavigation[] = ['route' => 'admin.accounts.index', 'active' => 'admin.accounts.*', 'label' => 'Tài khoản', 'icon' => 'users'];
+                }
             @endphp
             <div class="grid gap-1">
                 @foreach ($adminNavigation as $item)

@@ -1,9 +1,9 @@
 @extends('layouts.storefront')
 
-@section('title', 'Tất cả sản phẩm | MOVE+ SPORT')
+@section('title', $catalogTitle.' | MOVE+ SPORT')
 
 @section('content')
-    <x-storefront.page-header eyebrow="Bộ sưu tập 2026" title="Tất cả sản phẩm" description="Tìm kiếm và lọc sản phẩm trực tiếp từ kho MOVE+." />
+    <x-storefront.page-header eyebrow="Bộ sưu tập 2026" :title="$catalogTitle" description="Tìm kiếm và lọc sản phẩm trực tiếp từ kho MOVE+." />
     <section id="new-arrivals" class="site-container py-10 sm:py-14" x-data="{ filtersOpen: false }">
         <form method="GET" action="{{ route('products.index') }}">
             <div class="flex flex-col gap-4 border-b border-line pb-6 lg:flex-row lg:items-center lg:justify-between">
@@ -17,6 +17,7 @@
                     <p class="text-sm text-neutral-500"><strong class="text-ink">{{ $products->total() }}</strong> sản phẩm</p>
                     <select name="sort" class="min-h-12 border border-line bg-white px-3 text-sm font-semibold" onchange="this.form.submit()" aria-label="Sắp xếp">
                         <option value="featured" @selected(request('sort') === 'featured')>Nổi bật</option>
+                        <option value="newest" @selected(request('sort') === 'newest')>Mới nhất</option>
                         <option value="price-asc" @selected(request('sort') === 'price-asc')>Giá tăng dần</option>
                         <option value="price-desc" @selected(request('sort') === 'price-desc')>Giá giảm dần</option>
                     </select>

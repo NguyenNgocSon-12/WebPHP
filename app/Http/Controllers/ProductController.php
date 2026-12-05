@@ -31,6 +31,7 @@ class ProductController extends Controller
             ->withMin('variants', 'gia');
 
         match ($request->input('sort')) {
+            'newest' => $query->orderByDesc('created_at')->orderByDesc('id'),
             'price-asc' => $query->orderBy('variants_min_gia'),
             'price-desc' => $query->orderByDesc('variants_min_gia'),
             default => $query->orderBy('id'),
@@ -41,6 +42,12 @@ class ProductController extends Controller
         $products->through(fn (Product $product): array => $product->toStorefrontArray(in_array($product->id, $favoriteIds, true)));
 
         return view('customer.products.index', [
+            'catalogTitle' => match (true) {
+                $request->input('q') === 'chạy bộ' => 'Chạy bộ',
+                count($categories) === 1 => $categories[0],
+                $request->input('sort') === 'newest' => 'Hàng mới',
+                default => 'Tất cả sản phẩm',
+            },
             'products' => $products,
             'categoryOptions' => Category::query()->orderBy('id')->pluck('ten_danh_muc')->all(),
             'brandOptions' => Brand::query()->orderBy('id')->pluck('ten_thuong_hieu')->all(),

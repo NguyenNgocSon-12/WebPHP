@@ -8,9 +8,9 @@
             <h2 class="text-xs font-bold tracking-[0.18em] uppercase">Mua sắm</h2>
             <ul class="mt-5 grid gap-3 text-sm text-neutral-400">
                 <li><a href="{{ route('products.index') }}" class="hover:text-white">Tất cả sản phẩm</a></li>
-                <li><a href="{{ route('products.index', ['category' => 'Giày chạy bộ']) }}" class="hover:text-white">Giày chạy bộ</a></li>
-                <li><a href="{{ route('products.index', ['category' => 'Quần áo']) }}" class="hover:text-white">Trang phục</a></li>
-                <li><a href="{{ route('products.index', ['category' => 'Dụng cụ']) }}" class="hover:text-white">Dụng cụ</a></li>
+                <li><a href="{{ route('products.index', ['q' => 'chạy bộ']) }}" class="hover:text-white">Giày chạy bộ</a></li>
+                <li><a href="{{ route('products.index', ['category' => 'Quần áo thể thao']) }}" class="hover:text-white">Trang phục</a></li>
+                <li><a href="{{ route('products.index', ['category' => 'Dụng cụ thể thao']) }}" class="hover:text-white">Dụng cụ</a></li>
             </ul>
         </div>
         <div>

@@ -17,6 +17,18 @@ class Order extends Model
 
     protected $fillable = ['khach_hang_id', 'ho_ten_nhan', 'so_dien_thoai_nhan', 'dia_chi_nhan', 'tong_tien', 'phuong_thuc_thanh_toan', 'trang_thai', 'ghi_chu'];
 
+    /** @return array<int, string> */
+    public function allowedNextStatuses(): array
+    {
+        // Đơn chỉ đi tới bước tiếp theo; đã giao thì không hủy theo luồng này.
+        return match ($this->trang_thai) {
+            'cho_xac_nhan' => ['dang_xu_ly', 'da_huy'],
+            'dang_xu_ly' => ['dang_giao', 'da_huy'],
+            'dang_giao' => ['hoan_thanh'],
+            default => [],
+        };
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'khach_hang_id');

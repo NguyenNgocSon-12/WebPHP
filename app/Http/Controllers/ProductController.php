@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProductFilterRequest;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -10,7 +11,7 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(ProductFilterRequest $request): View
     {
         $categories = array_values(array_filter((array) $request->input('categories', $request->filled('category') ? [$request->string('category')->toString()] : [])));
         $brands = array_values(array_filter((array) $request->input('brands', [])));

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\Customer;
 use App\Models\Employee;
+use App\Support\PhoneNumber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,11 +36,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $destination = in_array($request->user()->loai_tai_khoan, ['admin', 'nhan_vien'], true)
-            ? route('admin.dashboard')
-            : route('profile.show');
+        if (in_array($request->user()->loai_tai_khoan, ['admin', 'nhan_vien'], true)) {
+            return redirect()->intended(route('admin.dashboard'));
+        }
 
-        return redirect()->intended($destination);
+        // Khách đăng nhập thành công luôn về trang chủ.
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('home');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -57,9 +61,9 @@ class AuthenticatedSessionController extends Controller
             return mb_strtolower($login);
         }
 
-        $phone = $this->normalizePhone($login);
+        $phone = PhoneNumber::normalize($login);
 
-        if ($phone === '') {
+        if (! preg_match(PhoneNumber::PATTERN, $phone)) {
             return null;
         }
 
@@ -80,16 +84,5 @@ class AuthenticatedSessionController extends Controller
             ->first()
             ?->account
             ?->email;
-    }
-
-    private function normalizePhone(string $phone): string
-    {
-        $normalizedPhone = preg_replace('/\D+/', '', $phone) ?? '';
-
-        if (str_starts_with($normalizedPhone, '84')) {
-            return '0'.substr($normalizedPhone, 2);
-        }
-
-        return $normalizedPhone;
     }
 }

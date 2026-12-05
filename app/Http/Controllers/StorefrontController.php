@@ -33,7 +33,7 @@ class StorefrontController extends Controller
                 'name' => $category->ten_danh_muc,
                 'description' => $category->mo_ta ?? '',
                 'count' => $category->products_count,
-                'image' => asset('uploads/products/'.($category->products->first()?->hinh_anh ?? 'giay-nike-air-zoom.jpg')),
+                'image' => $category->products->first()?->imageUrl() ?? asset('images/product-placeholder.svg'),
             ])
             ->all();
 

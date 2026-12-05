@@ -46,8 +46,7 @@
                 </div>
                 <p class="mt-6 border-y border-line py-6 text-base leading-7 text-neutral-600">{{ $product['description'] }}</p>
 
-                @if ($errors->any())<div class="mt-6 border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{{ $errors->first() }}</div>@endif
-                <form method="POST" action="{{ route('cart.items.store') }}" class="mt-7">@csrf
+                <form novalidate method="POST" action="{{ route('cart.items.store') }}" class="mt-7">@csrf
                     <input type="hidden" name="variant_id" :value="selectedVariantId">
 
                     <fieldset>
@@ -94,13 +93,25 @@
                             </template>
                         </div>
                         <p class="mt-3 text-xs leading-5 text-neutral-500">Chọn màu trước để xem các kích thước còn hàng.</p>
+
+                        @error('variant_id')
+                            <p data-error-for="variant_id" class="mt-2 text-sm text-red-700" role="alert">{{ $message }}</p>
+                        @enderror
+
                     </fieldset>
 
                     <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                        <div class="flex h-13 w-full items-center justify-between border border-line bg-white sm:w-36">
+                        <div class="w-full sm:w-36">
+                            <div class="flex h-13 items-center justify-between border border-line bg-white">
                             <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="decreaseQuantity" :disabled="quantity <= 1" aria-label="Giảm số lượng"><i data-lucide="minus" class="size-4"></i></button>
-                            <input name="quantity" type="number" min="1" :max="selectedVariant?.stock ?? 1" x-model.number="quantity" class="w-10 bg-transparent text-center text-sm font-bold outline-none" aria-label="Số lượng">
-                            <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="increaseQuantity" :disabled="quantity >= (selectedVariant?.stock ?? 1)" aria-label="Tăng số lượng"><i data-lucide="plus" class="size-4"></i></button>
+                            <input name="quantity" type="number" min="1" :max="Math.min(99, selectedVariant?.stock ?? 1)" x-model.number="quantity" class="w-10 bg-transparent text-center text-sm font-bold outline-none" aria-label="Số lượng" required>
+                            <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="increaseQuantity" :disabled="quantity >= Math.min(99, selectedVariant?.stock ?? 1)" aria-label="Tăng số lượng"><i data-lucide="plus" class="size-4"></i></button>
+                            </div>
+
+                            @error('quantity')
+                                <p data-error-for="quantity" class="mt-2 text-sm text-red-700" role="alert">{{ $message }}</p>
+                            @enderror
+
                         </div>
                         <button type="submit" class="btn-primary min-h-13 flex-1" :disabled="!selectedVariant || selectedVariant.stock < 1">
                             <span x-text="selectedVariant?.stock > 0 ? 'Thêm vào giỏ' : 'Hết hàng'"></span>

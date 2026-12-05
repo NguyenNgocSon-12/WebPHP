@@ -13,12 +13,16 @@
                 <p class="eyebrow">MOVE+ Member</p>
                 <h1 class="mt-5 text-4xl font-black tracking-[-0.045em] uppercase">Quên mật khẩu</h1>
                 <p class="mt-3 text-sm leading-6 text-neutral-500">Nhập địa chỉ email đăng ký tài khoản của bạn. Chúng tôi sẽ gửi liên kết đặt lại mật khẩu qua email.</p>
-                <form method="POST" action="{{ route('password.email') }}" class="mt-8 grid gap-5">
+                <form novalidate method="POST" action="{{ route('password.email') }}" class="mt-8 grid gap-5">
                     @csrf
                     <div>
                         <label for="forgot-email" class="field-label">Email</label>
                         <input id="forgot-email" name="email" type="email" value="{{ old('email') }}" required class="input-field" autocomplete="email" placeholder="you@example.com">
-                        @error('email')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+
+                        @error('email')
+                            <p data-error-for="email" role="alert" class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                        @enderror
+
                     </div>
                     <button type="submit" class="btn-primary w-full">Gửi liên kết đặt lại <i data-lucide="arrow-right" class="size-4"></i></button>
                 </form>

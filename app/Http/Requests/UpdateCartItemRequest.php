@@ -7,6 +7,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCartItemRequest extends FormRequest
 {
+    // Mỗi dòng giỏ hàng có nhóm lỗi riêng để không hiện nhầm sang dòng khác.
+    protected function prepareForValidation(): void
+    {
+        $this->errorBag = 'cartItem'.$this->route('cartItem')->id;
+    }
+
     /**
      * Determine if the user is authorized to make this request.
      */

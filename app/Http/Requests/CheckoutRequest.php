@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\PhoneNumber;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -25,7 +26,7 @@ class CheckoutRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:150'],
-            'phone' => ['required', 'string', 'regex:/^(?:\+84|0)[0-9]{9}$/'],
+            'phone' => ['required', 'string', 'regex:'.PhoneNumber::PATTERN],
             'address' => ['required', 'string', 'max:500'],
             'payment' => ['required', Rule::in(['COD', 'chuyen_khoan'])],
             'note' => ['nullable', 'string', 'max:1000'],
@@ -34,8 +35,8 @@ class CheckoutRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'phone' => preg_replace('/[^0-9+]/', '', (string) $this->input('phone')),
-        ]);
+        if (is_string($this->input('phone'))) {
+            $this->merge(['phone' => PhoneNumber::normalize($this->input('phone'))]);
+        }
     }
 }

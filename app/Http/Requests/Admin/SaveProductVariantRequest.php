@@ -2,10 +2,11 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\ProductVariant;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class SaveProductVariantRequest extends FormRequest
 {
@@ -46,15 +47,31 @@ class SaveProductVariantRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:50',
-                Rule::unique('bien_the_san_pham', 'mau_sac')
-                    ->where(fn (Builder $query): Builder => $query
-                        ->where('san_pham_id', $this->input('san_pham_id'))
-                        ->where('kich_thuoc', $this->input('kich_thuoc', '')))
-                    ->ignore($this->route('variant')),
             ],
             'gia' => ['required', 'numeric', 'min:0', 'max:9999999999.99'],
             'so_luong' => ['required', 'integer', 'min:0', 'max:4294967295'],
         ];
+    }
+
+    public function after(): array
+    {
+        return [function (Validator $validator): void {
+            if ($validator->errors()->any()) {
+                return;
+            }
+
+            // Kiểm tra cả chuỗi trống vì màu và kích thước là trường tùy chọn.
+            $duplicate = ProductVariant::query()
+                ->where('san_pham_id', $this->integer('san_pham_id'))
+                ->where('kich_thuoc', $this->string('kich_thuoc')->toString())
+                ->where('mau_sac', $this->string('mau_sac')->toString())
+                ->when($this->route('variant'), fn ($query, $variant) => $query->whereKeyNot($variant->id))
+                ->exists();
+
+            if ($duplicate) {
+                $validator->errors()->add('mau_sac', 'Sản phẩm đã có biến thể với kích thước và màu sắc này.');
+            }
+        }];
     }
 
     /** @return array<string, string> */
@@ -65,7 +82,6 @@ class SaveProductVariantRequest extends FormRequest
             'san_pham_id.exists' => 'Sản phẩm không tồn tại.',
             'sku.required' => 'Vui lòng nhập SKU.',
             'sku.unique' => 'SKU đã tồn tại.',
-            'mau_sac.unique' => 'Sản phẩm đã có biến thể với kích thước và màu sắc này.',
             'gia.required' => 'Vui lòng nhập giá bán.',
             'gia.min' => 'Giá bán không được âm.',
             'so_luong.required' => 'Vui lòng nhập tồn kho.',

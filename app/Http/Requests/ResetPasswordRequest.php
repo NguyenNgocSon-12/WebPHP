@@ -26,7 +26,8 @@ class ResetPasswordRequest extends FormRequest
         return [
             'token' => ['required', 'string'],
             'email' => ['required', 'email', 'max:191'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'string', Password::min(8)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
         ];
     }
 
@@ -49,7 +50,8 @@ class ResetPasswordRequest extends FormRequest
             'email.required' => 'Vui lòng nhập email.',
             'email.email' => 'Email chưa đúng định dạng.',
             'password.required' => 'Vui lòng nhập mật khẩu mới.',
-            'password.confirmed' => 'Xác nhận mật khẩu không khớp.',
+            'password_confirmation.required' => 'Vui lòng xác nhận mật khẩu mới.',
+            'password_confirmation.same' => 'Xác nhận mật khẩu không khớp.',
             'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
         ];
     }

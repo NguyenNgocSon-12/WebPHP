@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController as AdminAccountController;
 use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -56,6 +57,11 @@ Route::middleware('auth')->group(function (): void {
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,nhan_vien'])->group(function (): void {
+    Route::middleware('role:admin')->group(function (): void {
+        Route::resource('accounts', AdminAccountController::class);
+        Route::patch('/accounts/{account}/status', [AdminAccountController::class, 'changeStatus'])->name('accounts.status');
+        Route::post('/accounts/{account}/reset-password', [AdminAccountController::class, 'resetPassword'])->name('accounts.reset-password');
+    });
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::resource('products', AdminProductController::class)->except('show');
     Route::resource('categories', AdminCategoryController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);

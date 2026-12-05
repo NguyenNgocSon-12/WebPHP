@@ -10,6 +10,10 @@ use Illuminate\Notifications\Notifiable;
 
 class Account extends Authenticatable
 {
+    public const ROLE_LABELS = ['khach_hang' => 'Khách hàng', 'nhan_vien' => 'Nhân viên', 'admin' => 'Quản trị viên'];
+
+    public const STATUS_LABELS = ['hoat_dong' => 'Hoạt động', 'khoa' => 'Đã khóa'];
+
     /** @use HasFactory<AccountFactory> */
     use HasFactory, Notifiable;
 
@@ -37,6 +41,11 @@ class Account extends Authenticatable
     public function employee(): HasOne
     {
         return $this->hasOne(Employee::class, 'tai_khoan_id');
+    }
+
+    public function profileDetails(): Customer|Employee|null
+    {
+        return $this->loai_tai_khoan === 'khach_hang' ? $this->customer : $this->employee;
     }
 
     /**

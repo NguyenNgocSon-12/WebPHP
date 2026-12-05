@@ -1,3 +1,20 @@
+@php
+    $activeSection = match (true) {
+        request()->routeIs('home') => 'home',
+        request()->routeIs('products.index') && request('q') === 'chạy bộ' => 'running',
+        request()->routeIs('products.index') && (array) request('categories', request('category') ? [request('category')] : []) === ['Quần áo thể thao'] => 'apparel',
+        request()->routeIs('products.index') && request('sort') === 'newest' => 'newest',
+        request()->routeIs('products.*') => 'products',
+        default => null,
+    };
+    $navigation = [
+        ['key' => 'home', 'label' => 'Trang chủ', 'url' => route('home')],
+        ['key' => 'products', 'label' => 'Sản phẩm', 'url' => route('products.index')],
+        ['key' => 'running', 'label' => 'Chạy bộ', 'url' => route('products.index', ['q' => 'chạy bộ'])],
+        ['key' => 'apparel', 'label' => 'Trang phục', 'url' => route('products.index', ['category' => 'Quần áo thể thao'])],
+        ['key' => 'newest', 'label' => 'Hàng mới', 'url' => route('products.index', ['sort' => 'newest'])],
+    ];
+@endphp
 <div class="bg-ink px-4 py-2 text-center text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
     Miễn phí vận chuyển cho đơn từ 1.500.000₫ · Đổi trả trong 30 ngày
 </div>
@@ -23,11 +40,9 @@
             </a>
 
             <nav class="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
-                <a href="{{ route('home') }}" class="text-sm font-semibold transition-colors hover:text-move-orange {{ request()->routeIs('home') ? 'text-move-orange' : '' }}">Trang chủ</a>
-                <a href="{{ route('products.index') }}" class="text-sm font-semibold transition-colors hover:text-move-orange {{ request()->routeIs('products.*') ? 'text-move-orange' : '' }}">Sản phẩm</a>
-                <a href="{{ route('products.index', ['category' => 'Giày chạy bộ']) }}" class="text-sm font-semibold transition-colors hover:text-move-orange">Chạy bộ</a>
-                <a href="{{ route('products.index', ['category' => 'Quần áo']) }}" class="text-sm font-semibold transition-colors hover:text-move-orange">Trang phục</a>
-                <a href="{{ route('products.index') }}#new-arrivals" class="text-sm font-semibold transition-colors hover:text-move-orange">Hàng mới</a>
+                @foreach ($navigation as $item)
+                    <a href="{{ $item['url'] }}" class="text-sm font-semibold transition-colors hover:text-move-orange {{ $activeSection === $item['key'] ? 'text-move-orange' : '' }}" @if ($activeSection === $item['key']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                @endforeach
             </nav>
 
             <div class="flex items-center gap-1 sm:gap-2">
@@ -123,10 +138,9 @@
             aria-label="Điều hướng trên điện thoại"
         >
             <div class="grid gap-1">
-                <a href="{{ route('home') }}" class="flex min-h-12 items-center justify-between border-b border-neutral-200 text-base font-bold">Trang chủ <i data-lucide="chevron-right" class="size-4"></i></a>
-                <a href="{{ route('products.index') }}" class="flex min-h-12 items-center justify-between border-b border-neutral-200 text-base font-bold">Tất cả sản phẩm <i data-lucide="chevron-right" class="size-4"></i></a>
-                <a href="{{ route('products.index', ['category' => 'Giày chạy bộ']) }}" class="flex min-h-12 items-center justify-between border-b border-neutral-200 text-base font-bold">Chạy bộ <i data-lucide="chevron-right" class="size-4"></i></a>
-                <a href="{{ route('products.index', ['category' => 'Quần áo']) }}" class="flex min-h-12 items-center justify-between border-b border-neutral-200 text-base font-bold">Trang phục <i data-lucide="chevron-right" class="size-4"></i></a>
+                @foreach ($navigation as $item)
+                    <a href="{{ $item['url'] }}" class="flex min-h-12 items-center justify-between border-b border-neutral-200 text-base font-bold {{ $activeSection === $item['key'] ? 'text-move-orange' : '' }}" @if ($activeSection === $item['key']) aria-current="page" @endif>{{ $item['key'] === 'products' ? 'Tất cả sản phẩm' : $item['label'] }} <i data-lucide="chevron-right" class="size-4"></i></a>
+                @endforeach
                 @auth
                     <a href="{{ route('profile.show') }}" class="mt-4 btn-dark">Tài khoản của tôi</a>
                     <a href="{{ route('favorites.index') }}" class="btn-outline mt-2">Yêu thích</a>

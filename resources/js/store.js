@@ -1,4 +1,4 @@
-const MAX_QUANTITY = 10;
+const MAX_QUANTITY = 99;
 
 export function clampQuantity(quantity) {
     const parsedQuantity = Number.parseInt(quantity, 10);

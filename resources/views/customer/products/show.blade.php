@@ -105,7 +105,7 @@
                             <div class="flex h-13 items-center justify-between border border-line bg-white">
                             <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="decreaseQuantity" :disabled="quantity <= 1" aria-label="Giảm số lượng"><i data-lucide="minus" class="size-4"></i></button>
                             <input name="quantity" type="number" min="1" :max="Math.min(99, selectedVariant?.stock ?? 1)" x-model.number="quantity" class="w-10 bg-transparent text-center text-sm font-bold outline-none" aria-label="Số lượng" required>
-                            <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="increaseQuantity" :disabled="quantity >= (selectedVariant?.stock ?? 1)" aria-label="Tăng số lượng"><i data-lucide="plus" class="size-4"></i></button>
+                            <button type="button" class="inline-flex size-12 items-center justify-center disabled:opacity-40" @click="increaseQuantity" :disabled="quantity >= Math.min(99, selectedVariant?.stock ?? 1)" aria-label="Tăng số lượng"><i data-lucide="plus" class="size-4"></i></button>
                             </div>
 
                             @error('quantity')

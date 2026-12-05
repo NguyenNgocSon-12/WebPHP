@@ -270,10 +270,10 @@ Alpine.data('variantPicker', (variants, colors, initialVariantId = null, initial
 
             this.selectedSize = variant.size;
             this.selectedVariantId = variant.id;
-            this.quantity = Math.min(this.quantity, Math.max(variant.stock, 1));
+            this.quantity = Math.min(this.quantity, Math.max(1, Math.min(99, variant.stock)));
         },
         increaseQuantity() {
-            this.quantity = Math.min(this.quantity + 1, this.selectedVariant?.stock ?? 1);
+            this.quantity = Math.min(this.quantity + 1, 99, this.selectedVariant?.stock ?? 1);
         },
         decreaseQuantity() {
             this.quantity = Math.max(this.quantity - 1, 1);

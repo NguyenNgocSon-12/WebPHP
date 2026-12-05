@@ -39,6 +39,12 @@ class CartController extends Controller
         $item = $cart->items()->firstOrNew(['bien_the_id' => $variant->id]);
         $newQuantity = ($item->exists ? $item->so_luong : 0) + $request->integer('quantity');
 
+        if ($newQuantity > 99) {
+            return back()->withErrors([
+                'quantity' => 'Mỗi sản phẩm trong giỏ hàng chỉ được có tối đa 99 chiếc.',
+            ])->withInput();
+        }
+
         if ($newQuantity > $variant->so_luong) {
             return back()->withErrors(['quantity' => "Chỉ còn {$variant->so_luong} sản phẩm trong kho."]);
         }

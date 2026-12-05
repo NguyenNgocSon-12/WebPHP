@@ -35,11 +35,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $destination = in_array($request->user()->loai_tai_khoan, ['admin', 'nhan_vien'], true)
-            ? route('admin.dashboard')
-            : route('profile.show');
+        if (in_array($request->user()->loai_tai_khoan, ['admin', 'nhan_vien'], true)) {
+            return redirect()->intended(route('admin.dashboard'));
+        }
 
-        return redirect()->intended($destination);
+        // Khách đăng nhập thành công luôn về trang chủ.
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('home');
     }
 
     public function destroy(Request $request): RedirectResponse
